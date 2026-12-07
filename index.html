@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Метроритм — метро в твоём темпе</title>
+  <meta name="description" content="Учебный навигатор московского метро: маршруты и загруженность по оценкам пассажиров.">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('metroritm-theme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="#">
+<span class="logo">м</span>метроритм<span style="color:#8da379">↗</span>
+</a>
+<nav>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить светлую и тёмную тему" aria-pressed="true">☀ Светлая тема</button>
+<a href="#navigator">Карта и маршрут</a>
+<a href="#vote">Сообщить о загрузке</a>
+<a href="#about">О проекте</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">
+<span class="dot">
+</span> МЕНЬШЕ ТОЛПЫ. БОЛЬШЕ ГОРОДА.</div>
+<h1>Метро в твоём темпе.<br>
+<em>Едем свободнее.</em>
+</h1>
+</div>
+<p class="intro">Выбирай маршрут с учётом загруженности.<br>Оценивай свой вагон и помогай другим<br>пассажирам дышать свободнее.</p>
+</section>
+<section class="app" id="navigator">
+<aside class="sidebar">
+<div class="sectionlabel">ТВОЙ МАРШРУТ</div>
+<h2>Куда едем?</h2>
+<label for="from">Откуда</label>
+<select id="from">
+</select>
+<button class="swap" id="swap" aria-label="Поменять станции местами">⇅</button>
+<label for="to">Куда</label>
+<select id="to">
+</select>
+<div class="modes">
+<button class="active" id="comfort">♧ Свободнее</button>
+<button id="fast">◷ Быстрее</button>
+</div>
+<button class="primary" id="build">Построить маршрут <span>↗</span>
+</button>
+<div class="result" id="result">
+<div style="font-size:30px;margin-bottom:8px">⌁</div>
+<h3>Город ближе, чем кажется</h3>
+<p class="hint">Выбери две станции или нажми на них на карте. Подберём путь с учётом оценок пассажиров.</p>
+</div>
+<p class="hint">Время поездки рассчитано приблизительно.<br>Интерактивная карта работает без сервера.</p>
+</aside>
+<div class="maparea">
+<div class="maphead">
+<span>МОСКОВСКОЕ МЕТРО <b style="margin-left:8px;color:#889785">↗</b>
+</span>
+<span class="live" id="status">● Подключаем опрос…</span>
+</div>
+<svg class="mapview" id="map" viewBox="750 520 1000 760" role="img" aria-label="Интерактивная схема московского метро">
+</svg>
+<div id="stationcard" class="stationcard" hidden>
+</div>
+<div class="controls">
+<button id="plus" aria-label="Приблизить">+</button>
+<button id="minus" aria-label="Отдалить">−</button>
+<button id="reset" aria-label="Вся схема">⌖</button>
+</div>
+<div class="legend">
+<b>Загруженность</b>
+<span>
+<i style="background:#67ad7b">
+</i>Свободно</span>
+<span>
+<i style="background:#edbf4a">
+</i>Средняя</span>
+<span>
+<i style="background:#8d344b">
+</i>Тесно</span>
+<span>
+<i style="background:#b8c0b6">
+</i>Нет оценок</span>
+</div>
+<p class="map-help">Нажми на станцию · Перетаскивай карту · Масштаб — кнопками + и −</p>
+</div>
+</section>
+<section class="below">
+<div class="vote" id="vote">
+<div class="sectionlabel">ПОМОЖЕМ ДРУГ ДРУГУ</div>
+<h2>Как сейчас в твоём вагоне?</h2>
+<p>Твоя оценка поможет выбрать более комфортный маршрут.</p>
+<label for="vstation">Станция, на которой ты находишься</label>
+<select id="vstation">
+</select>
+<div class="voterow">
+<button disabled aria-pressed="false" data-level="1">
+<strong>🟢 Свободно</strong>Полупустой вагон</button>
+<button disabled aria-pressed="false" data-level="2">
+<strong>🟡 Средняя</strong>Места заняты</button>
+<button disabled aria-pressed="false" data-level="3">
+<strong>🔴 Тесно</strong>Много пассажиров</button>
+</div>
+<p id="voteinfo" role="status" aria-live="polite">Загружаем твой голос…</p>
+<button class="theme-toggle" id="cancel-vote" type="button" hidden>Отменить голос</button>
+</div>
+<div class="about" id="about">
+<div class="sectionlabel">ГОРОД СЛЫШИТ ТЕБЯ</div>
+<h2>Маршрут складывается из голосов</h2>
+<p>Загруженность определяют пассажиры. Чем больше свежих оценок, тем полезнее карта.</p>
+<div class="steps">
+<div>
+<span>01</span>
+<b>Оцени вагон</b>Три понятных уровня загруженности.</div>
+<div>
+<span>02</span>
+<b>Мы посчитаем</b>Среднее оценок за последние 60 минут.</div>
+<div>
+<span>03</span>
+<b>Езжай комфортнее</b>Алгоритм учитывает тесные участки.</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<a class="brand" href="#" style="font-size:18px">
+<span class="logo" style="width:28px;height:28px;font-size:18px">м</span>метроритм</a>
+<span>Сделано для тех, кто в пути ↗</span>
+</footer>
+<div id="toast" hidden role="status">
+</div>
+  <script src="network-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
